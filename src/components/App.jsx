@@ -6,7 +6,7 @@ import store from "../utils/store.jsx";
 const App = () => {
   return (
     <Provider store={store}>
-      <div className="bg-black/60 relative">
+      <div className="relative min-h-screen">
         <Header />
         <Outlet />
       </div>

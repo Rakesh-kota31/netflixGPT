@@ -9,13 +9,14 @@ const Header = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
+
   const handleSignOut = () => {
     dispatch(removeUser());
     navigate("/");
   };
   // console.log(userinfo);
   return (
-    <div className="absolute top-0 bg-black/60 w-full flex justify-between">
+    <div className="absolute top-0 bg-black/60 w-full flex justify-between z-10">
       <div>
         <img src={LOGO_URL} alt="Netlfix Logo" className="w-50 ml-35" />
       </div>
