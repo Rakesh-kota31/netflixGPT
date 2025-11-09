@@ -9,7 +9,6 @@ const Header = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
-
   const handleSignOut = () => {
     dispatch(removeUser());
     navigate("/");

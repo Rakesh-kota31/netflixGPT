@@ -2,11 +2,9 @@ import TrailerComponent from "./TrailerComponent";
 import SecondaryComponent from "./SecondaryComponent";
 import { useFetch } from "../utils/useFetch.jsx";
 
-
 const Browse = () => {
+  const movie_categories = ["popular", "top_rated", "upcoming"];
 
-  const movie_categories = ["popular", "top_rated", "upcoming"]
-  
   useFetch(movie_categories);
 
   return (

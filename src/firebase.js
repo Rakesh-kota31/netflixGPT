@@ -14,7 +14,7 @@ const firebaseConfig = {
   storageBucket: "netflixgpt-1a06a.firebasestorage.app",
   messagingSenderId: "67673171426",
   appId: "1:67673171426:web:788323d1e7bedde5b945bb",
-  measurementId: "G-XL6QMNT0G7"
+  measurementId: "G-XL6QMNT0G7",
 };
 
 // Initialize Firebase

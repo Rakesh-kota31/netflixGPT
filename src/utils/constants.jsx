@@ -9,17 +9,19 @@ export const API_KEY = "84b75a62550894ff15500b428e31896a";
 export const API_KEY_TOKEN =
   "eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiI4NGI3NWE2MjU1MDg5NGZmMTU1MDBiNDI4ZTMxODk2YSIsIm5iZiI6MTc2MDcwMDYyNi4zMzIsInN1YiI6IjY4ZjIyOGQyOGM1YjhhMTdhYWIyMzE0ZSIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.myUAsQ632dbydtLPImMb330PWobLVfguH-PKu6XSDVY";
 
-export const MOVIE_API_URL =
-  "https://api.themoviedb.org/3/movie/";
+export const MOVIE_API_URL = "https://api.themoviedb.org/3/movie/";
 
 export const OPTIONS = {
-  method: 'GET',
+  method: "GET",
   headers: {
-    accept: 'application/json',
-    Authorization: 'Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiI4NGI3NWE2MjU1MDg5NGZmMTU1MDBiNDI4ZTMxODk2YSIsIm5iZiI6MTc2MDcwMDYyNi4zMzIsInN1YiI6IjY4ZjIyOGQyOGM1YjhhMTdhYWIyMzE0ZSIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.myUAsQ632dbydtLPImMb330PWobLVfguH-PKu6XSDVY'
-  }
+    accept: "application/json",
+    Authorization:
+      "Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiI4NGI3NWE2MjU1MDg5NGZmMTU1MDBiNDI4ZTMxODk2YSIsIm5iZiI6MTc2MDcwMDYyNi4zMzIsInN1YiI6IjY4ZjIyOGQyOGM1YjhhMTdhYWIyMzE0ZSIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.myUAsQ632dbydtLPImMb330PWobLVfguH-PKu6XSDVY",
+  },
 };
 
 export const POSTER_PATH = "https://image.tmdb.org/t/p/original/";
 
 export const VIDEO_URL = "https://www.youtube.com/watch?v=";
+
+// Shift + Alt + F
