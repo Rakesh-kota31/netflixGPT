@@ -36,7 +36,7 @@ const MovieCategory = (props) => {
           onClick={() => {
             scroll("left");
           }}
-          className="absolute left-2 top-1/2 -translate-y-1/2 bg-black/60 text-white p-2 rounded-full z-10 hover:bg-black transiton"
+          className="absolute left-2 top-1/2 -translate-y-1/2 bg-black/60 text-white p-2 rounded-full z-10 hover:bg-black transiton cursor-pointer"
         >
           <ChevronLeft size={24} />
         </button>
@@ -54,7 +54,7 @@ const MovieCategory = (props) => {
           onClick={() => {
             scroll("right");
           }}
-          className="absolute right-2 top-1/2 -translate-y-1/2 bg-black/60 text-white p-2 rounded-full z-10 hover:bg-black transiton"
+          className="absolute right-2 top-1/2 -translate-y-1/2 bg-black/60 text-white p-2 rounded-full z-10 hover:bg-black transiton cursor-pointer"
         >
           <ChevronRight size={24} />
         </button>

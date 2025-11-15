@@ -3,7 +3,7 @@ import { POSTER_PATH } from "../utils/constants.jsx";
 const MovieCard = (props) => {
   const { title, poster_path } = props.data;
   return (
-    <div className=" m-1 flex-shrink-0 w-35 h-50 rounded-lg overflow-hidden transform transition-transform duration-300 hover:scale-105">
+    <div className=" m-1 flex-shrink-0 w-35 h-50 rounded-lg overflow-hidden transform transition-transform duration-300 hover:scale-105 hover:cursor-pointer">
       <img src={POSTER_PATH + poster_path} alt={title} className="w-35 h-50" />
     </div>
   );
