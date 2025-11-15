@@ -5,7 +5,7 @@ const SecondaryComponent = () => {
   const movies = useSelector((store) => store.movies);
 
   return (
-    <div className="absolute top-200 left-0 w-full h-full">
+    <div className="absolute top-[90vh] -mt-20 left-0 w-full h-full ml-5">
       {movies === null ? (
         <h1>Movies list not updated</h1>
       ) : (

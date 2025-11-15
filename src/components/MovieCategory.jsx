@@ -18,7 +18,7 @@ const MovieCategory = (props) => {
 
     if (!container) return;
 
-    const scrollAmount = container.clientWidth * 0.8;
+    const scrollAmount = container.clientWidth * 0.2;
     container.scrollTo({
       left:
         direction === "left"
@@ -30,7 +30,7 @@ const MovieCategory = (props) => {
 
   return (
     <div>
-      <h1 className="m-3 font-bold text-3xl">{capitalize(categoryName)}</h1>
+      <h1 className="m-3 font-bold text-white text-3xl">{capitalize(categoryName)}</h1>
       <div className="relative w-full">
         <button
           onClick={() => {

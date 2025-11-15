@@ -1,10 +1,73 @@
 import { POSTER_PATH } from "../utils/constants.jsx";
+import { useState } from "react";
+import Modal from "react-modal";
+import { X } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 const MovieCard = (props) => {
-  const { title, poster_path } = props.data;
+  const [isOpen, setIsOpen] = useState(false);
+
+  const navigate = useNavigate();
+
+  const { title, poster_path, backdrop_path, overview, id } = props.data;
+
+  const openModal = () => {
+    setIsOpen(true);
+  };
+
+  const closeModal = () => {
+    setIsOpen(false);
+  };
+
+  const handleClick = () => {
+    navigate(`/play/${id}`);
+  };
+
   return (
     <div className=" m-1 flex-shrink-0 w-35 h-50 rounded-lg overflow-hidden transform transition-transform duration-300 hover:scale-105 hover:cursor-pointer">
-      <img src={POSTER_PATH + poster_path} alt={title} className="w-35 h-50" />
+      <div
+        onClick={() => {
+          openModal();
+        }}
+      >
+        <img
+          src={POSTER_PATH + poster_path}
+          alt={title}
+          className="w-35 h-50"
+        />
+      </div>
+      <Modal
+        isOpen={isOpen}
+        onRequestClose={() => closeModal()}
+        className="relative bg-black/80 text-white p-6 rounded-xl w-[55%] h-[95%] mx-auto p-10"
+        overlayClassName="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center"
+      >
+        <button
+          className="absolute right-0 top-0 pr-5 pt-3 cursor-pointer"
+          onClick={() => closeModal()}
+        >
+          <X></X>
+        </button>
+        <div className="mt-2">
+          <img
+            src={POSTER_PATH + backdrop_path}
+            alt={title}
+            className="w-full h-[58vh] rounded-lg"
+          />
+
+          <button
+            className="my-3 w-30 h-10 rounded-lg text-2xl bg-red-700 font-bold hover:bg-red-800 cursor-pointer"
+            onClick={() => {
+              handleClick();
+            }}
+          >
+            Play
+          </button>
+
+          <h1 className="font-bold text-2xl">{title}</h1>
+          <p className="my-2 text-sm">{overview}</p>
+        </div>
+      </Modal>
     </div>
   );
 };

@@ -15,7 +15,7 @@ const Header = () => {
   };
   // console.log(userinfo);
   return (
-    <div className="absolute top-0 bg-black/60 w-full flex justify-between z-10">
+    <div className="absolute my-5 mx-3 top-0 w-full flex justify-between z-10">
       <div>
         <img src={LOGO_URL} alt="Netlfix Logo" className="w-50 ml-35" />
       </div>
@@ -26,7 +26,7 @@ const Header = () => {
               {userinfo.name}
             </h1>
             <button
-              className=" font-bold  my-3 rounded-sm cursor-pointer"
+              className=" font-bold text-xl text-white my-3 mr-10 rounded-sm cursor-pointer"
               onClick={handleSignOut}
             >
               Sign Out

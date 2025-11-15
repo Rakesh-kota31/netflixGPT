@@ -8,7 +8,7 @@ const Browse = () => {
   useFetch(movie_categories);
 
   return (
-    <div className="relative w-full h-full bg-black">
+    <div className="relative w-full h-full">
       <FirstComponent />
       <SecondaryComponent />
     </div>

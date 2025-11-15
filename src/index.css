@@ -1,5 +1,12 @@
 @import "tailwindcss";
 
+/* Make the document and root fill the viewport so full-height utilities work */
+html, body, #root {
+  height: 100%;
+  background-color: #0b0a0af9; /* ensure black background even before React mounts */
+  margin: 0; /* remove default body margin */
+}
+
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
