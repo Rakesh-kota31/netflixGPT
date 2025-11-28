@@ -4,19 +4,15 @@ export const BG_URL =
 export const LOGO_URL =
   "https://help.nflxext.com/helpcenter/OneTrust/oneTrust_production_2025-07-24/consent/87b6a5c0-0104-4e96-a291-092c11350111/019808e2-d1e7-7c0f-ad43-c485b7d9a221/logos/dd6b162f-1a32-456a-9cfe-897231c7763c/4345ea78-053c-46d2-b11e-09adaef973dc/Netflix_Logo_PMS.png";
 
-export const API_KEY = "84b75a62550894ff15500b428e31896a";
-
-export const API_KEY_TOKEN =
-  "eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiI4NGI3NWE2MjU1MDg5NGZmMTU1MDBiNDI4ZTMxODk2YSIsIm5iZiI6MTc2MDcwMDYyNi4zMzIsInN1YiI6IjY4ZjIyOGQyOGM1YjhhMTdhYWIyMzE0ZSIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.myUAsQ632dbydtLPImMb330PWobLVfguH-PKu6XSDVY";
-
 export const MOVIE_API_URL = "https://api.themoviedb.org/3/movie/";
+
+export const MOVIE_SEARCH_URL = "https://api.themoviedb.org/3/search/movie";
 
 export const OPTIONS = {
   method: "GET",
   headers: {
     accept: "application/json",
-    Authorization:
-      "Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiI4NGI3NWE2MjU1MDg5NGZmMTU1MDBiNDI4ZTMxODk2YSIsIm5iZiI6MTc2MDcwMDYyNi4zMzIsInN1YiI6IjY4ZjIyOGQyOGM1YjhhMTdhYWIyMzE0ZSIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.myUAsQ632dbydtLPImMb330PWobLVfguH-PKu6XSDVY",
+    Authorization: import.meta.env.VITE_TMDB_BEARER_TOKEN,
   },
 };
 
@@ -24,4 +20,21 @@ export const POSTER_PATH = "https://image.tmdb.org/t/p/original/";
 
 export const VIDEO_URL = "https://www.youtube.com/watch?v=";
 
-// Shift + Alt + F
+export const PROMPT_FOR_GEMINI =
+  "Give me movie titles in the form of json array by following details which will either be a movie title or genre or description of what type of movies user wants (atmost 10 movie titles): ";
+
+export const PROMPT_FOR_OPENAI = `You are a movie recommendation engine.
+
+Task:
+Generate up to 10 real movie titles that match the user's input. The input may be a movie name, genre, plot description, actor, mood, or vague preference.
+
+Rules:
+- Only return real movies.
+- No fake titles.
+- Prefer popular or acclaimed films.
+- Avoid duplicates.
+- Avoid TV shows or documentaries unless the user requests them.
+- Output strictly in the JSON format defined by the schema (array of objects with "title").
+- Do not add any explanation or text.
+
+User request: `;

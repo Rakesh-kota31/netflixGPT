@@ -7,7 +7,7 @@ const SecondaryComponent = () => {
   return (
     <div className="absolute top-[90vh] -mt-20 left-0 w-full h-full ml-5">
       {movies === null ? (
-        <h1>Movies list not updated</h1>
+        <h1 className="text-white font-bold">Movies list not updated</h1>
       ) : (
         <div>
           {movies.map((category, index) => {

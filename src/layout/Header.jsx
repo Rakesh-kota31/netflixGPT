@@ -1,10 +1,11 @@
 import { LOGO_URL } from "../utils/constants.jsx";
 import { useSelector, useDispatch } from "react-redux";
-import { removeUser } from "../utils/userinfo_slice.jsx";
+import { removeUser } from "../store/userinfo_slice.jsx";
 import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 
 const Header = () => {
-  const userinfo = useSelector((store) => store.user);
+  const userinfo = useSelector((store) => store.auth.user);
 
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -13,7 +14,6 @@ const Header = () => {
     dispatch(removeUser());
     navigate("/");
   };
-  // console.log(userinfo);
   return (
     <div className="absolute my-5 mx-3 top-0 w-full flex justify-between z-10">
       <div>
@@ -22,7 +22,13 @@ const Header = () => {
       <div>
         {userinfo && (
           <div className="flex">
-            <h1 className="font-bold text-3xl text-white px-10 py-5">
+            <Link to="/search">
+              <h1 className="font-bold text-2xl text-white  py-5">
+                Search Movies
+              </h1>
+            </Link>
+
+            <h1 className="font-bold text-2xl text-white px-10 py-5">
               {userinfo.name}
             </h1>
             <button

@@ -43,11 +43,12 @@ const MovieCard = (props) => {
         overlayClassName="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center"
       >
         <button
-          className="absolute right-0 top-0 pr-5 pt-3 cursor-pointer"
-          onClick={() => closeModal()}
-        >
-          <X></X>
-        </button>
+  className="absolute right-4 top-4 p-2 bg-white shadow rounded-full flex items-center justify-center hover:bg-gray-100 cursor-pointer"
+  onClick={closeModal}
+>
+  <X size={18} className="text-gray-600" />
+</button>
+
         <div className="mt-2">
           <img
             src={POSTER_PATH + backdrop_path}
@@ -56,12 +57,12 @@ const MovieCard = (props) => {
           />
 
           <button
-            className="my-3 w-30 h-10 rounded-lg text-2xl bg-red-700 font-bold hover:bg-red-800 cursor-pointer"
+            className="my-3 w-50 h-10 rounded-lg text-2xl bg-red-700 font-bold hover:bg-red-800 cursor-pointer"
             onClick={() => {
               handleClick();
             }}
           >
-            Play
+            Play Trailer
           </button>
 
           <h1 className="font-bold text-2xl">{title}</h1>

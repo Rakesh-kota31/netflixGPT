@@ -1,0 +1,14 @@
+import { useSelector } from "react-redux";
+import { Navigate } from "react-router-dom";
+
+const ProtectedRoute = ({ children }) => {
+  const isAuthenticated = useSelector((store) => store.auth.isAuthenticated);
+
+  if (!isAuthenticated) {
+    return <Navigate to="/" replace />; // Redirect to SignIn
+  }
+
+  return children;
+};
+
+export default ProtectedRoute;

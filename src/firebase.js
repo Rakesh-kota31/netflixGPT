@@ -8,13 +8,13 @@ import { getAuth } from "firebase/auth";
 // Your web app's Firebase configuration
 // For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
-  apiKey: "AIzaSyCzvuehWvQuDxm-y-KR53chimNZ01Xyhbs",
-  authDomain: "netflixgpt-1a06a.firebaseapp.com",
-  projectId: "netflixgpt-1a06a",
-  storageBucket: "netflixgpt-1a06a.firebasestorage.app",
-  messagingSenderId: "67673171426",
-  appId: "1:67673171426:web:788323d1e7bedde5b945bb",
-  measurementId: "G-XL6QMNT0G7",
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
+  appId: import.meta.env.VITE_FIREBASE_APP_ID,
+  measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID,
 };
 
 // Initialize Firebase

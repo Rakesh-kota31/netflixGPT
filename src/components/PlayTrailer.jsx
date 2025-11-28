@@ -3,14 +3,14 @@ import { useEffect, useState } from "react";
 import { MOVIE_API_URL, OPTIONS } from "../utils/constants";
 
 const PlayTrailer = () => {
-  const [videosData, setVideosData] = useState(null);
+  const [videosData, setVideosData] = useState([]);
   const { id } = useParams();
 
   const fetchData = async () => {
     const data = await fetch(MOVIE_API_URL + id + "/videos", OPTIONS);
     const json = await data.json();
-    const trailersData = json.results.filter(v => v.type === "Trailer" && v.site === "YouTube" && v.official)
-    console.log(trailersData)
+    console.log(json);
+    const trailersData = json.results.filter(v => (v.type === "Trailer" || v.type === "Teaser") && v.site === "YouTube" && v.official)
     setVideosData(trailersData);
   };
 
@@ -20,7 +20,7 @@ const PlayTrailer = () => {
 
   return (
     <div>
-      {videosData === null ? (
+      {videosData.length === 0 ? (
         <div></div>
       ) : (
         <div className="w-screen h-screen">
@@ -42,26 +42,3 @@ const PlayTrailer = () => {
 };
 
 export default PlayTrailer;
-
-/* 
-
-<iframe 
-    width="560" 
-    height="315" 
-    src="https://www.youtube.com/embed/V0Fqdb-smqo?si=F4UrjhHQBT7YwBq8" 
-    title="YouTube video player" 
-    frameborder="0" 
-    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-    referrerpolicy="strict-origin-when-cross-origin" 
-    allowfullscreen>
-</iframe>
-
-<iframe 
-    class="w-full h-full"
-    src={"https://www.youtube.com/embed/" + videosData.results[0].key}
-    title="YouTube video"
-    allowfullscreen
-    allow="autoplay; encrypted-media">
-  </iframe>
-
-*/

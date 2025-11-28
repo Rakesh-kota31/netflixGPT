@@ -8,10 +8,10 @@ import {
 } from "firebase/auth";
 import { BG_URL } from "../utils/constants.jsx";
 import { useDispatch } from "react-redux";
-import { addUser } from "../utils/userinfo_slice.jsx";
+import { addUser } from "../store/userinfo_slice.jsx";
 import { useNavigate } from "react-router-dom";
 
-const Signin = () => {
+const SignInPage = () => {
   const [signinStatus, setSigninStatus] = useState(true);
   const [errorStatus, setErrorStatus] = useState(null);
 
@@ -43,7 +43,6 @@ const Signin = () => {
           .then((userCredential) => {
             // Signed up
             const user = userCredential.user;
-            console.log(user);
             updateProfile(auth.currentUser, {
               displayName: name.current.value,
             })
@@ -82,7 +81,6 @@ const Signin = () => {
           .then((userCredential) => {
             // Signed in
             const user = userCredential.user;
-            console.log(user);
             dispatch(
               addUser({
                 name: auth.currentUser.displayName,
@@ -100,11 +98,9 @@ const Signin = () => {
       }
     }
   };
-
   const handleSignin = () => {
     setSigninStatus(!signinStatus);
   };
-  //console.log(signinStatus);
   return (
     <div>
       <div>
@@ -158,4 +154,4 @@ const Signin = () => {
   );
 };
 
-export default Signin;
+export default SignInPage;

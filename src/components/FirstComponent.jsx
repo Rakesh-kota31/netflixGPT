@@ -11,7 +11,6 @@ const FirstComponent = () => {
     const json = await fetch(MOVIE_API_URL + "now_playing", OPTIONS);
     const data = await json.json();
     setNowPlaying(data);
-    console.log(data);
   };
 
   const handleScroll = (direction) => {
