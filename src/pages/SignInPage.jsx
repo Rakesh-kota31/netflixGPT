@@ -10,6 +10,7 @@ import { BG_URL } from "../utils/constants.jsx";
 import { useDispatch } from "react-redux";
 import { addUser } from "../store/userinfo_slice.jsx";
 import { useNavigate } from "react-router-dom";
+import { Mail, Lock, User } from "lucide-react";
 
 const SignInPage = () => {
   const [signinStatus, setSigninStatus] = useState(true);
@@ -93,7 +94,9 @@ const SignInPage = () => {
           .catch((error) => {
             const errorCode = error.code;
             const errorMessage = error.message;
-            console.log(errorCode, errorMessage);
+            console.log("Invalid Login Credentials");
+            setErrorStatus("Invalid Login Credentials");
+            //console.log(errorCode, errorMessage);
           });
       }
     }
@@ -102,52 +105,101 @@ const SignInPage = () => {
     setSigninStatus(!signinStatus);
   };
   return (
-    <div>
-      <div>
-        <img src={BG_URL} alt="Image not loaded" />
+    <div className="relative w-full h-screen">
+      {/* Background Image */}
+      <div className="absolute inset-0">
+        <img src={BG_URL} alt="Background" className="w-full h-full object-cover" />
+        <div className="absolute inset-0 bg-black/60 backdrop-blur-sm"></div>
       </div>
-      <div className="bg-black/85 text-white absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10 w-3/12 p-15">
-        <h1 className="text-3xl font-bold mb-5">
-          {signinStatus ? "Sign In" : "Sign up"}
-        </h1>
-        <form onSubmit={handleFormSubmit}>
-          {!signinStatus && (
-            <input
-              ref={name}
-              type="text"
-              placeholder="Name"
-              name="name"
-              className="w-full border-1 p-3 my-3 font-bold rounded-sm"
-            />
-          )}
-          <input
-            ref={email}
-            type="text"
-            placeholder="Email address"
-            name="Email"
-            className="w-full border-1 p-3 my-3  font-bold rounded-sm"
-          />
-          <input
-            ref={password}
-            type="password"
-            placeholder="Password"
-            name="password"
-            className="w-full border-1 p-3 my-3 font-bold rounded-sm"
-          />
-          {errorStatus && <div className="text-red">{errorStatus}</div>}
-          <button
-            type="submit"
-            className="w-1/2 m-auto bg-red-900 font-bold p-3 my-3 rounded-sm cursor-pointer"
-          >
-            {signinStatus ? "Sign In" : "Sign up"}
-          </button>
-        </form>
-        <div>
-          <p onClick={handleSignin} className="cursor-pointer">
-            {signinStatus
-              ? "New to Netflix? Sign up now"
-              : "Already a user? Sign in here"}
-          </p>
+
+      {/* Form Container */}
+      <div className="relative z-10 flex items-center justify-center h-full">
+        <div className="glass-effect w-full max-w-md mx-4 p-8 rounded-2xl shadow-2xl">
+          {/* Header */}
+          <div className="text-center mb-8">
+            <h1 className="text-4xl font-bold text-white mb-2">
+              {signinStatus ? "Welcome Back" : "Create Account"}
+            </h1>
+            <p className="text-gray-300 text-sm">
+              {signinStatus ? "Sign in to continue" : "Join us today"}
+            </p>
+          </div>
+
+          {/* Form */}
+          <form onSubmit={handleFormSubmit} className="space-y-4">
+            {/* Name Field (Sign Up Only) */}
+            {!signinStatus && (
+              <div className="relative">
+                <div className="absolute left-3 top-3 text-gray-400">
+                  <User size={20} />
+                </div>
+                <input
+                  ref={name}
+                  type="text"
+                  placeholder="Full Name"
+                  name="name"
+                  className="w-full pl-10 pr-4 py-3 bg-white/10 border border-white/20 text-white placeholder-gray-400 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent transition"
+                />
+              </div>
+            )}
+
+            {/* Email Field */}
+            <div className="relative">
+              <div className="absolute left-3 top-3 text-gray-400">
+                <Mail size={20} />
+              </div>
+              <input
+                ref={email}
+                type="text"
+                placeholder="Email address"
+                name="Email"
+                className="w-full pl-10 pr-4 py-3 bg-white/10 border border-white/20 text-white placeholder-gray-400 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent transition"
+              />
+            </div>
+
+            {/* Password Field */}
+            <div className="relative">
+              <div className="absolute left-3 top-3 text-gray-400">
+                <Lock size={20} />
+              </div>
+              <input
+                ref={password}
+                type="password"
+                placeholder="Password"
+                name="password"
+                className="w-full pl-10 pr-4 py-3 bg-white/10 border border-white/20 text-white placeholder-gray-400 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent transition"
+              />
+            </div>
+
+            {/* Error Message */}
+            {errorStatus && (
+              <div className="p-3 bg-red-500/20 border border-red-500/50 text-red-200 rounded-lg text-sm animate-pulse">
+                {errorStatus}
+              </div>
+            )}
+
+            {/* Submit Button */}
+            <button
+              type="submit"
+              className="btn-netflix w-full py-3 font-bold text-lg mt-6"
+            >
+              {signinStatus ? "Sign In" : "Create Account"}
+            </button>
+          </form>
+
+          {/* Toggle Sign In / Sign Up */}
+          <div className="mt-6 text-center">
+            <p className="text-gray-300 text-sm">
+              {signinStatus ? "Don't have an account? " : "Already have an account? "}
+              <button
+                type="button"
+                onClick={handleSignin}
+                className="text-red-400 font-semibold hover:text-red-300 transition"
+              >
+                {signinStatus ? "Sign up" : "Sign in"}
+              </button>
+            </p>
+          </div>
         </div>
       </div>
     </div>

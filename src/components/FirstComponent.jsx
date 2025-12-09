@@ -5,12 +5,20 @@ import { MOVIE_API_URL, OPTIONS } from "../utils/constants.jsx";
 
 const FirstComponent = () => {
   const [nowPlaying, setNowPlaying] = useState(null);
+  const [isLoading, setIsLoading] = useState(true);
   const scrollContainerRef = useRef(null);
 
   const fetchData = async () => {
-    const json = await fetch(MOVIE_API_URL + "now_playing", OPTIONS);
-    const data = await json.json();
-    setNowPlaying(data);
+    try {
+      setIsLoading(true);
+      const json = await fetch(MOVIE_API_URL + "now_playing", OPTIONS);
+      const data = await json.json();
+      setNowPlaying(data);
+    } catch (error) {
+      console.error("Error fetching now playing movies:", error);
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   const handleScroll = (direction) => {
@@ -29,15 +37,23 @@ const FirstComponent = () => {
     fetchData();
   }, []);
 
+  if (isLoading) {
+    return (
+      <div className="relative w-full h-[100vh] flex items-center justify-center">
+        <div className="text-white text-2xl">Loading trailers...</div>
+      </div>
+    );
+  }
+
   return (
     <div className="relative w-full h-[100vh]">
       {/* Left Arrow Button */}
       <button
         onClick={() => handleScroll("left")}
-        className="absolute left-4 top-1/2 -translate-y-1/2 z-20 bg-black/50 hover:bg-black/70 text-white rounded-full p-2 transition-colors cursor-pointer"
+        className="absolute left-4 top-1/2 -translate-y-1/2 z-20 bg-black/50 hover:bg-red-600 text-white rounded-full p-3 transition-all duration-300 hover:scale-110"
         aria-label="Scroll left"
       >
-        <ChevronLeft size={32} />
+        <ChevronLeft size={36} />
       </button>
 
       {/* Scrollable Container */}
@@ -47,7 +63,9 @@ const FirstComponent = () => {
           className="flex flex-nowrap scroll-smooth no-scrollbar w-full h-full snap-x snap-mandatory overflow-x-scroll"
         >
           {nowPlaying === null ? (
-            <div></div>
+            <div className="flex items-center justify-center w-full h-full text-white text-2xl">
+              No trailers available
+            </div>
           ) : (
             nowPlaying.results.map((movie) => (
               <TrailerComponent key={movie.id} data={movie} />
@@ -59,45 +77,16 @@ const FirstComponent = () => {
       {/* Right Arrow Button */}
       <button
         onClick={() => handleScroll("right")}
-        className="absolute right-4 top-1/2 -translate-y-1/2 z-20 bg-black/50 hover:bg-black/70 text-white rounded-full p-2 transition-colors cursor-pointer"
+        className="absolute right-4 top-1/2 -translate-y-1/2 z-20 bg-black/50 hover:bg-red-600 text-white rounded-full p-3 transition-all duration-300 hover:scale-110"
         aria-label="Scroll right" 
       >
-        <ChevronRight size={32} />
+        <ChevronRight size={36} />
       </button>
     </div>
   );
 };
 
 export default FirstComponent;
-
-/*<div className="absolute top-0 left-0 w-full h-full">
-      <iframe
-        className = ""
-        width="560"
-        height="315"
-        src="https://www.youtube.com/embed/nb_fFj_0rq8?autoplay=1&mute=1"
-        title="YouTube video player"
-        frameborder="0"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        referrerpolicy="strict-origin-when-cross-origin"
-        allowfullscreen="true"
-      ></iframe>
-    </div>
-    
-    {
-  "id": 550,
-  "results": [
-    {
-      "iso_639_1": "en",
-      "iso_3166_1": "US",
-      "name": "Fight Club (1999) Trailer - Starring Brad Pitt, Edward Norton, Helena Bonham Carter",
-      "key": "O-b2VfmmbyA",
-      "site": "YouTube",
-      "size": 720,
-      "type": "Trailer",
-      "official": false,
-      "published_at": "2016-03-05T02:03:14.000Z",
-      "id": "639d5326be6d88007f170f44"
     },
     {
       "iso_639_1": "en",

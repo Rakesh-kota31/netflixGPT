@@ -3,6 +3,7 @@ import { useSelector, useDispatch } from "react-redux";
 import { removeUser } from "../store/userinfo_slice.jsx";
 import { useNavigate } from "react-router-dom";
 import { Link } from "react-router-dom";
+import { Search, LogOut } from "lucide-react";
 
 const Header = () => {
   const userinfo = useSelector((store) => store.auth.user);
@@ -14,28 +15,41 @@ const Header = () => {
     dispatch(removeUser());
     navigate("/");
   };
+
   return (
-    <div className="absolute my-5 mx-3 top-0 w-full flex justify-between z-10">
-      <div>
-        <img src={LOGO_URL} alt="Netlfix Logo" className="w-50 ml-35" />
-      </div>
-      <div>
+    <div className="fixed top-0 left-0 right-0 z-50">
+      <div className="glass-effect mx-2 my-3 rounded-2xl px-6 py-4 flex justify-between items-center">
+        {/* Logo */}
+        <Link to="/browse">
+          <img src={LOGO_URL} alt="Netflix Logo" className="w-40 hover:opacity-80 transition-opacity" />
+        </Link>
+
+        {/* Navigation Items */}
         {userinfo && (
-          <div className="flex">
-            <Link to="/search">
-              <h1 className="font-bold text-2xl text-white  py-5">
-                Search Movies
-              </h1>
+          <div className="flex items-center gap-6">
+            {/* Search Link */}
+            <Link to="/search" className="flex items-center gap-2 px-4 py-2 rounded-lg hover:bg-white/10 transition-colors">
+              <Search size={20} className="text-white" />
+              <span className="font-semibold text-white hidden sm:inline">Search</span>
             </Link>
 
-            <h1 className="font-bold text-2xl text-white px-10 py-5">
-              {userinfo.name}
-            </h1>
+            {/* User Name */}
+            <div className="flex items-center gap-3 px-4 py-2 rounded-lg bg-white/5 border border-white/10">
+              <div className="w-8 h-8 rounded-full bg-gradient-to-br from-red-500 to-red-700 flex items-center justify-center font-bold text-sm">
+                {userinfo.name?.charAt(0)?.toUpperCase() || "U"}
+              </div>
+              <span className="font-semibold text-white hidden sm:inline text-sm">
+                {userinfo.name}
+              </span>
+            </div>
+
+            {/* Sign Out Button */}
             <button
-              className=" font-bold text-xl text-white my-3 mr-10 rounded-sm cursor-pointer"
+              className="btn-netflix flex items-center gap-2"
               onClick={handleSignOut}
             >
-              Sign Out
+              <LogOut size={18} />
+              <span className="hidden sm:inline">Sign Out</span>
             </button>
           </div>
         )}
