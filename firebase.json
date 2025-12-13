@@ -1,6 +1,5 @@
 {
   "hosting": {
-    "site": "netflixgpt-1a06a",
     "public": "dist",
     "ignore": [
       "firebase.json",

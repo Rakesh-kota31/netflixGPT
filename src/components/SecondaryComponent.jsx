@@ -5,18 +5,16 @@ const SecondaryComponent = () => {
   const movies = useSelector((store) => store.movies);
 
   return (
-    <div className="relative w-full bg-gradient-to-b from-black/30 to-black/80 py-16">
+    <div className="absolute top-[90vh] -mt-20 left-0 w-full h-full ml-5">
       {movies === null ? (
-        <div className="text-white text-center font-bold text-2xl py-16">
-          Movies list not updated
-        </div>
+        <h1 className="text-white font-bold">Movies list not updated</h1>
       ) : (
         <div>
           {movies.map((category, index) => {
-            if (index !== 0)
+            if (index != 0)
               return <MovieCategory key={index} data={category} />;
             else
-              return null;
+              return
           })}
         </div>
       )}

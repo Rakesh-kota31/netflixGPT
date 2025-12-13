@@ -8,7 +8,7 @@ const MovieCategory = (props) => {
 
   const scrollRef = useRef(null);
 
-  if (data === null) return <div className="text-white text-center py-8">Movies data is empty</div>;
+  if (data === null) return <div>Movies data is empty</div>;
 
   const categoryName = data[0];
   const movies_list = data[1];
@@ -29,42 +29,34 @@ const MovieCategory = (props) => {
   };
 
   return (
-    <div className="mb-12 px-6">
-      {/* Category Title */}
-      <h1 className="mb-4 font-bold text-white text-3xl md:text-4xl slide-in">
-        <span className="text-gradient">{capitalize(categoryName)}</span>
-      </h1>
-
-      {/* Scrollable Container */}
-      <div className="relative w-full group">
-        {/* Left Arrow Button */}
+    <div>
+      <h1 className="m-3 font-bold text-white text-3xl">{capitalize(categoryName)}</h1>
+      <div className="relative w-full">
         <button
           onClick={() => {
             scroll("left");
           }}
-          className="absolute -left-6 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-red-600 text-white p-2 rounded-full z-10 opacity-0 group-hover:opacity-100 transition-all duration-300"
+          className="absolute left-2 top-1/2 -translate-y-1/2 bg-black/60 text-white p-2 rounded-full z-10 hover:bg-black transiton cursor-pointer"
         >
-          <ChevronLeft size={28} />
+          <ChevronLeft size={24} />
         </button>
 
-        {/* Movies Container */}
         <div
           ref={scrollRef}
-          className="flex flex-nowrap overflow-x-auto space-x-2 scroll-smooth no-scrollbar"
+          className=" flex flex-nowrap overflow-x-auto space-x-0 scroll-smooth no-scrollbar"
         >
           {movies_list.results.map((movie) => (
             <MovieCard key={movie.id} data={movie} />
           ))}
         </div>
 
-        {/* Right Arrow Button */}
         <button
           onClick={() => {
             scroll("right");
           }}
-          className="absolute -right-6 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-red-600 text-white p-2 rounded-full z-10 opacity-0 group-hover:opacity-100 transition-all duration-300"
+          className="absolute right-2 top-1/2 -translate-y-1/2 bg-black/60 text-white p-2 rounded-full z-10 hover:bg-black transiton cursor-pointer"
         >
-          <ChevronRight size={28} />
+          <ChevronRight size={24} />
         </button>
       </div>
     </div>
