@@ -1,8 +1,9 @@
-import { LOGO_URL } from "../utils/constants.jsx";
+import { LOGO_URL } from "../utils/constants.js";
 import { useSelector, useDispatch } from "react-redux";
-import { removeUser } from "../store/userinfo_slice.jsx";
+import { removeUser } from "../store/userinfo_slice.js";
 import { useNavigate } from "react-router-dom";
 import { Link } from "react-router-dom";
+import { persistor } from "../store/store";
 
 const Header = () => {
   const userinfo = useSelector((store) => store.auth.user);
@@ -10,8 +11,9 @@ const Header = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
-  const handleSignOut = () => {
+  const handleSignOut = async () => {
     dispatch(removeUser());
+    await persistor.purge();  
     navigate("/");
   };
   return (

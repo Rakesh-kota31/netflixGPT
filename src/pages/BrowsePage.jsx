@@ -1,6 +1,6 @@
 import FirstComponent from "../components/FirstComponent.jsx";
 import SecondaryComponent from "../components/SecondaryComponent.jsx";
-import { useFetch } from "../hooks/useFetch.jsx";
+import { useFetch } from "../hooks/useFetch.js";
 
 const BrowsePage = () => {
   const movie_categories = ["popular", "top_rated", "upcoming"];

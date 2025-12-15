@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import MovieCard from "./MovieCard.jsx";
-import { capitalize } from "../utils/capitalize.jsx";
+import { capitalize } from "../utils/capitalize.js";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 const MovieCategory = (props) => {

@@ -1,6 +1,6 @@
 import { configureStore, combineReducers } from "@reduxjs/toolkit";
-import UserinfoReducer from "./userinfo_slice.jsx";
-import MovieDataReducer from "./movies_slice.jsx";
+import UserinfoReducer from "./userinfo_slice.js";
+import MovieDataReducer from "./movies_slice.js";
 
 import { persistReducer, persistStore } from "redux-persist";
 import storage from "redux-persist/lib/storage";

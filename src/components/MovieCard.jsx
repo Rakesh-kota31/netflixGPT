@@ -1,4 +1,4 @@
-import { POSTER_PATH } from "../utils/constants.jsx";
+import { POSTER_PATH } from "../utils/constants.js";
 import { useState } from "react";
 import Modal from "react-modal";
 import { X } from "lucide-react";

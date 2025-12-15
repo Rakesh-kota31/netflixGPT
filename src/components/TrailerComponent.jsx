@@ -1,4 +1,4 @@
-import { POSTER_PATH } from "../utils/constants.jsx";
+import { POSTER_PATH } from "../utils/constants.js";
 import { useNavigate } from "react-router-dom";
 
 const TrailerComponent = (props) => {

@@ -6,7 +6,7 @@ const SearchMovies = () => {
   const [submitted, setSubmitted] = useState(false);
 
   const handleClick = () => {
-    if (searchInput === "") {
+    if (searchInput.current.value === "") {
       alert("Enter movie or genre details");
     } else {
       setSubmitted(true);

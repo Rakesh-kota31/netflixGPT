@@ -1,14 +1,14 @@
-import { useState, useRef } from "react";
-import { validate } from "../utils/form_validation.jsx";
+import { useState, useRef, useEffect } from "react";
+import { validate } from "../utils/form_validation.js";
 import { auth } from "../firebase.js";
 import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
   updateProfile,
 } from "firebase/auth";
-import { BG_URL } from "../utils/constants.jsx";
-import { useDispatch } from "react-redux";
-import { addUser } from "../store/userinfo_slice.jsx";
+import { BG_URL } from "../utils/constants.js";
+import { useDispatch, useSelector } from "react-redux";
+import { addUser } from "../store/userinfo_slice.js";
 import { useNavigate } from "react-router-dom";
 
 const SignInPage = () => {
@@ -17,11 +17,19 @@ const SignInPage = () => {
 
   const dispatch = useDispatch();
 
+  const isAuthenticated = useSelector((store) => store.auth.isAuthenticated);
+
   const navigate = useNavigate();
 
   const name = useRef("");
   const email = useRef("");
   const password = useRef("");
+
+  useEffect(() => {
+    if (isAuthenticated) {
+      navigate("/browse");
+    }
+  }, []);
 
   const handleFormSubmit = (e) => {
     e.preventDefault();
